@@ -1,0 +1,29 @@
+{
+  "name": "Aviação",
+  "dataColors": ["#1F6FEB", "#E8590C", "#0B2545", "#2F9E44", "#868E96", "#74C0FC", "#F59F00", "#AE3EC9"],
+  "background": "#FFFFFF",
+  "foreground": "#0B2545",
+  "tableAccent": "#1F6FEB",
+  "good": "#2F9E44",
+  "neutral": "#F59F00",
+  "bad": "#E03131",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#0B2545" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#495057" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#0B2545" }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#EEF2F7" } }, "transparency": 0 }]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#D0D7E2" } }, "radius": 8 }],
+        "dropShadow": [{ "show": true, "preset": "BottomRight" }]
+      }
+    }
+  }
+}
