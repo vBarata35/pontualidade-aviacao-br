@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e5b4a7f6c8d9e0312545",
+  "position": {
+    "x": 1414,
+    "y": 604,
+    "z": 4000,
+    "height": 432,
+    "width": 462,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Destaques",
+                    "textStyle": {
+                      "fontSize": "15pt",
+                      "color": "#FFFFFF",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  O atraso cresce ao longo do dia: cerca de 3% nas partidas das 5h às 6h e cerca de 11% entre 17h e 22h. Um atraso pela manhã se propaga para os voos seguintes.",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#C9D6F0",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  Guarulhos tem a maior taxa entre os grandes aeroportos (11,3%).",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#C9D6F0",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  Sexta-feira é o pior dia da semana; sábado e domingo ficam perto de 6%.",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#C9D6F0",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "dashboard_pontualidade"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5e3cb165-773e-4692-9893-dc556ced43e1"
+  }
+}

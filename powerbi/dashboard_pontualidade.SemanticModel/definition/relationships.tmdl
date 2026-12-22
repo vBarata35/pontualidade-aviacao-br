@@ -1,0 +1,25 @@
+relationship 647d0b3c-8a58-4b96-a30d-c0fb67534827
+	isActive: false
+	fromColumn: fato_voo.destino_icao
+	toColumn: dim_aeroporto.aeroporto_icao
+
+	annotation PBI_IsFromSource = FS
+
+relationship 92524212-e487-466f-a236-3c40dab577b2
+	fromColumn: fato_voo.origem_icao
+	toColumn: dim_aeroporto.aeroporto_icao
+
+	annotation PBI_IsFromSource = FS
+
+relationship de3f0b28-7b70-411d-a6e0-7b36e393c820
+	fromColumn: fato_voo.cia_icao
+	toColumn: dim_companhia.cia_icao
+
+	annotation PBI_IsFromSource = FS
+
+relationship 7dac4bc5-6f7e-4baf-a04c-658c6dd44791
+	fromColumn: fato_voo.data
+	toColumn: dim_data.data
+
+	annotation PBI_IsFromSource = FS
+

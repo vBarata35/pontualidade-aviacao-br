@@ -4,14 +4,23 @@ Análise de **805 mil voos domésticos** operados no Brasil em 2025, com dados a
 
 Projeto de ponta a ponta: coleta com Python, limpeza e análise exploratória com Pandas, modelagem dimensional e consultas em PostgreSQL, e dashboard em Power BI.
 
-<!-- Adicione aqui um print do dashboard: ![Dashboard](powerbi/dashboard.png) -->
+![Visão geral do dashboard](powerbi/img/dashboard_visao_geral.png)
+
+<details>
+<summary>Mais telas (filtro da GOL e página de aeroportos e horários)</summary>
+
+![Visão geral filtrada pela GOL](powerbi/img/dashboard_visao_geral_gol.png)
+
+![Aeroportos e horários filtrado pela GOL](powerbi/img/dashboard_aeroportos_gol.png)
+
+</details>
 
 ## Principais descobertas
 
 | # | Descoberta |
 |---|-----------|
 | 1 | **1,7%** dos voos foram cancelados e **7,6%** das partidas atrasaram 30 minutos ou mais. |
-| 2 | **Dezembro foi o pior mês**, com **16,2%** de partidas atrasadas, mais que o dobro da média do ano. |
+| 2 | **Dezembro foi o pior mês**, com **15,8%** de partidas atrasadas, mais que o dobro da média do ano. |
 | 3 | **O atraso cresce ao longo do dia**: cerca de 3% nas partidas das 5h às 6h contra cerca de 11% entre 17h e 22h (efeito cascata). |
 | 4 | **Guarulhos tem o maior índice de atraso** entre os 10 aeroportos com mais voos: **11,3%**. |
 | 5 | **Sexta-feira é o dia com mais atrasos**; sábado e domingo são os mais pontuais (cerca de 6%). |
@@ -42,7 +51,7 @@ dim_companhia ── fato_voo ── dim_aeroporto (origem / destino)
 
 - **Python** (Pandas, Matplotlib, Seaborn, SQLAlchemy)
 - **PostgreSQL**: modelagem dimensional, JOINs, CTEs e window functions (`RANK`, `DENSE_RANK`, `LAG`, média móvel)
-- **Power BI**: Power Query, relacionamentos e medidas DAX
+- **Power BI**: Power Query, relacionamentos, medidas DAX, tema personalizado e cartões em HTML/SVG gerados por DAX (visual HTML Content); salvo no formato de projeto `.pbip`, versionável no Git
 - **Git e GitHub**
 
 ## Estrutura do repositório
@@ -52,7 +61,10 @@ dim_companhia ── fato_voo ── dim_aeroporto (origem / destino)
 ├── notebooks/
 │   └── 01_limpeza_eda.ipynb
 ├── powerbi/
-│   └── dashboard_pontualidade.pbix
+│   ├── dashboard_pontualidade.pbip
+│   ├── dashboard_pontualidade.Report/         # páginas e visuais (PBIR)
+│   ├── dashboard_pontualidade.SemanticModel/  # modelo, relacionamentos e medidas (TMDL)
+│   └── img/                                   # prints do dashboard
 ├── sql/
 │   ├── 01_criar_tabelas.sql
 │   └── 02_consultas_negocio.sql
@@ -82,7 +94,7 @@ export PGPASSWORD='sua-senha'
 python src/carregar_postgres.py
 
 # 5. Consultas e dashboard
-#    sql/02_consultas_negocio.sql e powerbi/dashboard_pontualidade.pbix
+#    sql/02_consultas_negocio.sql e powerbi/dashboard_pontualidade.pbip
 ```
 
 ## Fonte dos dados

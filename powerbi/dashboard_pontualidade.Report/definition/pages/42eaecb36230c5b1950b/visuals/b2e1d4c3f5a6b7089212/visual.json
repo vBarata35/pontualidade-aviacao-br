@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "b2e1d4c3f5a6b7089212",
+  "position": {
+    "x": 286,
+    "y": 872,
+    "z": 7000,
+    "height": 168,
+    "width": 1590,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Destaques",
+                    "textStyle": {
+                      "fontSize": "15pt",
+                      "color": "#FFFFFF",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  Dezembro foi o pior mês: 15,8% das partidas atrasaram, mais que o dobro da média do ano (7,6%).",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#C9D6F0",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  Entre as três maiores companhias, a GOL teve a menor taxa de atraso (6,1%), contra cerca de 8% de Azul e LATAM.",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#C9D6F0",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  Companhias regionais cancelam bem mais: acima de 10% dos voos, contra 1,7% no total.",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#C9D6F0",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,52 @@
+table dim_aeroporto
+	lineageTag: ac4e9e99-24ef-4126-a0c9-9977d669ab39
+
+	column aeroporto_icao
+		dataType: string
+		lineageTag: b0ba9993-f48d-4a22-bf41-7713652fcca6
+		summarizeBy: none
+		sourceColumn: aeroporto_icao
+
+		annotation SummarizationSetBy = Automatic
+
+	column aeroporto_nome
+		dataType: string
+		lineageTag: 39a5e487-b036-40f4-a0f0-5043fc61a696
+		summarizeBy: none
+		sourceColumn: aeroporto_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: 24c0c0d7-5b2e-44dd-b16f-3ed1da18b5d6
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: 8c962b7f-a6a4-464f-8802-5e2a0dce97e0
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Cidade e código ICAO do aeroporto, para exibição
+	column Aeroporto = dim_aeroporto[cidade] & " (" & dim_aeroporto[aeroporto_icao] & ")"
+		lineageTag: 4e58e81f-30a1-4385-8c34-086123eff36c
+
+	partition dim_aeroporto = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "aviacao"),
+				    public_dim_aeroporto = Fonte{[Schema="public",Item="dim_aeroporto"]}[Data]
+				in
+				    public_dim_aeroporto
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

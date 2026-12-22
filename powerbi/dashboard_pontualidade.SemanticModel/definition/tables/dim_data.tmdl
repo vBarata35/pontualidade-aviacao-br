@@ -1,0 +1,96 @@
+table dim_data
+	lineageTag: 583d8a7d-fa1a-4698-ad1c-9db0da9a62c5
+	dataCategory: Time
+
+	column data
+		dataType: dateTime
+		isUnique
+		formatString: Long Date
+		lineageTag: db93e733-bd74-4842-9eb8-4dfce4bf5199
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: f2dc2df9-c96c-4559-a103-c9835f95739b
+		summarizeBy: sum
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 78399e99-55c9-4950-a344-c780cd16600c
+		summarizeBy: sum
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_mes
+		dataType: string
+		lineageTag: cc60a20f-0cb0-49ae-9b87-bf53f5994cc8
+		summarizeBy: none
+		sourceColumn: nome_mes
+		sortByColumn: mes
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia
+		dataType: int64
+		formatString: 0
+		lineageTag: e144169e-517f-4fd7-9340-8514b2ecd8ee
+		summarizeBy: sum
+		sourceColumn: dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_semana
+		dataType: int64
+		formatString: 0
+		lineageTag: c04fd250-8e41-4e2c-bb04-6c172ff081d6
+		summarizeBy: sum
+		sourceColumn: dia_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_dia_semana
+		dataType: string
+		lineageTag: 24cca45f-102c-4bec-b877-75c42fcece87
+		summarizeBy: none
+		sourceColumn: nome_dia_semana
+		sortByColumn: dia_semana
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column fim_de_semana
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: fb70dac4-3e96-4cda-879d-41e2cdb33cf0
+		summarizeBy: none
+		sourceColumn: fim_de_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_data = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "aviacao"),
+				    public_dim_data = Fonte{[Schema="public",Item="dim_data"]}[Data]
+				in
+				    public_dim_data
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

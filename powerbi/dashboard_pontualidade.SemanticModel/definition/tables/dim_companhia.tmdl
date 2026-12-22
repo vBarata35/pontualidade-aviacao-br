@@ -1,0 +1,36 @@
+table dim_companhia
+	lineageTag: 01c56ac5-9032-4798-9420-17ea19c89af3
+
+	column cia_icao
+		dataType: string
+		lineageTag: 1f1666ba-45c2-46d6-961b-3313e7b30122
+		summarizeBy: none
+		sourceColumn: cia_icao
+
+		annotation SummarizationSetBy = Automatic
+
+	column cia_nome
+		dataType: string
+		lineageTag: b74ae2ca-7c4e-4e9e-8e78-e5165bf195d0
+		summarizeBy: none
+		sourceColumn: cia_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nome curto da companhia para exibição
+	column Companhia = SWITCH(dim_companhia[cia_icao], "AZU", "Azul", "TAM", "LATAM", "GLO", "GOL", "ACN", "Azul Conecta", "SID", "Sideral", "PTB", "Passaredo", "ABJ", "ATA Aerotáxi Abaeté", "PAM", "MAP", "CQB", "Apuí Táxi Aéreo", "BPC", "Braspress Cargo", "MWM", "Modern Cargo", "PLS", "Placar", "AEB", "Avion Express", "TTL", "Total", dim_companhia[cia_nome])
+		lineageTag: 7f6ed6bb-4d3d-44eb-aa8d-5e61f49552fa
+
+	partition dim_companhia = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "aviacao"),
+				    public_dim_companhia = Fonte{[Schema="public",Item="dim_companhia"]}[Data]
+				in
+				    public_dim_companhia
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

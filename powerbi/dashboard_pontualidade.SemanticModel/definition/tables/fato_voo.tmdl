@@ -1,0 +1,252 @@
+table fato_voo
+	lineageTag: 55e0d885-511b-4911-b80c-5d81d827dd13
+
+	measure 'Total Voos' = COUNTROWS(fato_voo)
+		formatString: 0
+		lineageTag: f4c700c8-ac75-41f4-8c6a-8892a0236083
+
+	measure 'Voos Cancelados' = CALCULATE([Total Voos], fato_voo[cancelado] = TRUE())
+		formatString: 0
+		lineageTag: 7446e565-ad63-42a8-aac5-d6595ce91d8a
+
+	measure 'Voos Atrasados' = CALCULATE([Voos Realizados], fato_voo[atraso_partida_min] >= 30)
+		lineageTag: eaf0cc4d-2655-4f73-b82e-46cf404e806d
+
+	measure '% Cancelados' = DIVIDE([Voos Cancelados], [Total Voos])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 18824498-eabb-4add-ae7f-35b7dfd4ec76
+
+	measure 'Voos Realizados' = [Total Voos] - [Voos Cancelados]
+		formatString: 0
+		lineageTag: 0d16d0e1-5c4d-43f1-9cc4-549a6a2cd2ec
+
+	measure 'Atraso Medio (min)' = CALCULATE(AVERAGE(fato_voo[atraso_partida_min]), fato_voo[atraso_partida_min] >= 30)
+		formatString: 0
+		lineageTag: 846f0a30-b4b2-41ce-89e9-db5f864f0bf9
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '% Atrasados' = DIVIDE([Voos Atrasados], [Voos Realizados])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5317b59e-6a0f-4214-8496-fad71b172ae9
+
+	measure 'HTML Voos' =
+			VAR pct = 1
+			VAR dash = FORMAT(MAX(pct, 0.004) * 339.29, "0.00", "en-US")
+			VAR centro = FORMAT([Total Voos] / 1000, "#,0", "pt-BR") & " mil"
+			VAR sub = "voos domésticos programados"
+			RETURN
+			"<div style='height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Segoe UI,sans-serif;color:#FFFFFF'>" &
+			"<svg width='150' height='150' viewBox='0 0 130 130'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#3FA9F5'/><stop offset='1' stop-color='#C04CFD'/></linearGradient></defs>" &
+			"<circle cx='65' cy='65' r='54' fill='none' stroke='#14223F' stroke-width='12'/>" &
+			"<circle cx='65' cy='65' r='54' fill='none' stroke='url(#g)' stroke-width='12' stroke-linecap='round' stroke-dasharray='" & dash & " 339.29' transform='rotate(-90 65 65)'/>" &
+			"<text x='65' y='73' text-anchor='middle' font-size='23' font-weight='600' fill='#FFFFFF' font-family='Segoe UI,sans-serif'>" & centro & "</text></svg>" &
+			"<div style='width:80%;border-top:1px solid #3A4F7A;margin:8px 0 6px 0'></div>" &
+			"<div style='font-size:17px;font-weight:600'>Voos no período</div>" &
+			"<div style='font-size:13px;color:#9FB3D9;margin-top:2px'>" & sub & "</div></div>"
+		displayFolder: Visual HTML
+		lineageTag: 0c5669dc-121e-4c48-a848-12dd2945e994
+
+	measure 'HTML Pontualidade' =
+			VAR pct = 1 - [% Atrasados]
+			VAR dash = FORMAT(MAX(pct, 0.004) * 339.29, "0.00", "en-US")
+			VAR centro = FORMAT(1 - [% Atrasados], "0.0%", "pt-BR")
+			VAR sub = "partidas com menos de 30 min de atraso"
+			RETURN
+			"<div style='height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Segoe UI,sans-serif;color:#FFFFFF'>" &
+			"<svg width='150' height='150' viewBox='0 0 130 130'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#3FA9F5'/><stop offset='1' stop-color='#C04CFD'/></linearGradient></defs>" &
+			"<circle cx='65' cy='65' r='54' fill='none' stroke='#14223F' stroke-width='12'/>" &
+			"<circle cx='65' cy='65' r='54' fill='none' stroke='url(#g)' stroke-width='12' stroke-linecap='round' stroke-dasharray='" & dash & " 339.29' transform='rotate(-90 65 65)'/>" &
+			"<text x='65' y='73' text-anchor='middle' font-size='23' font-weight='600' fill='#FFFFFF' font-family='Segoe UI,sans-serif'>" & centro & "</text></svg>" &
+			"<div style='width:80%;border-top:1px solid #3A4F7A;margin:8px 0 6px 0'></div>" &
+			"<div style='font-size:17px;font-weight:600'>Pontualidade</div>" &
+			"<div style='font-size:13px;color:#9FB3D9;margin-top:2px'>" & sub & "</div></div>"
+		displayFolder: Visual HTML
+		lineageTag: 075b1988-b4fa-43ee-81b7-8f1487fd5143
+
+	measure 'HTML Atrasados' =
+			VAR pct = [% Atrasados]
+			VAR dash = FORMAT(MAX(pct, 0.004) * 339.29, "0.00", "en-US")
+			VAR centro = FORMAT([% Atrasados], "0.0%", "pt-BR")
+			VAR sub = "atraso médio de " & FORMAT([Atraso Medio (min)], "0", "pt-BR") & " min"
+			RETURN
+			"<div style='height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Segoe UI,sans-serif;color:#FFFFFF'>" &
+			"<svg width='150' height='150' viewBox='0 0 130 130'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#3FA9F5'/><stop offset='1' stop-color='#C04CFD'/></linearGradient></defs>" &
+			"<circle cx='65' cy='65' r='54' fill='none' stroke='#14223F' stroke-width='12'/>" &
+			"<circle cx='65' cy='65' r='54' fill='none' stroke='url(#g)' stroke-width='12' stroke-linecap='round' stroke-dasharray='" & dash & " 339.29' transform='rotate(-90 65 65)'/>" &
+			"<text x='65' y='73' text-anchor='middle' font-size='23' font-weight='600' fill='#FFFFFF' font-family='Segoe UI,sans-serif'>" & centro & "</text></svg>" &
+			"<div style='width:80%;border-top:1px solid #3A4F7A;margin:8px 0 6px 0'></div>" &
+			"<div style='font-size:17px;font-weight:600'>Partidas atrasadas</div>" &
+			"<div style='font-size:13px;color:#9FB3D9;margin-top:2px'>" & sub & "</div></div>"
+		displayFolder: Visual HTML
+		lineageTag: 01eaa391-c13f-420d-a9de-f132d5ccd9c1
+
+	measure 'HTML Cancelados' =
+			VAR pct = [% Cancelados]
+			VAR dash = FORMAT(MAX(pct, 0.004) * 339.29, "0.00", "en-US")
+			VAR centro = FORMAT([% Cancelados], "0.0%", "pt-BR")
+			VAR sub = FORMAT([Voos Cancelados] / 1000, "#,0.0", "pt-BR") & " mil voos"
+			RETURN
+			"<div style='height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Segoe UI,sans-serif;color:#FFFFFF'>" &
+			"<svg width='150' height='150' viewBox='0 0 130 130'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#3FA9F5'/><stop offset='1' stop-color='#C04CFD'/></linearGradient></defs>" &
+			"<circle cx='65' cy='65' r='54' fill='none' stroke='#14223F' stroke-width='12'/>" &
+			"<circle cx='65' cy='65' r='54' fill='none' stroke='url(#g)' stroke-width='12' stroke-linecap='round' stroke-dasharray='" & dash & " 339.29' transform='rotate(-90 65 65)'/>" &
+			"<text x='65' y='73' text-anchor='middle' font-size='23' font-weight='600' fill='#FFFFFF' font-family='Segoe UI,sans-serif'>" & centro & "</text></svg>" &
+			"<div style='width:80%;border-top:1px solid #3A4F7A;margin:8px 0 6px 0'></div>" &
+			"<div style='font-size:17px;font-weight:600'>Voos cancelados</div>" &
+			"<div style='font-size:13px;color:#9FB3D9;margin-top:2px'>" & sub & "</div></div>"
+		displayFolder: Visual HTML
+		lineageTag: a73af741-9b0e-49b5-ab99-34b73516f574
+
+	column voo_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 14178897-dd94-4ab7-b38f-8e499a80ed56
+		summarizeBy: sum
+		sourceColumn: voo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 89bdc680-ca84-41ce-a903-34ac9a1d254e
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cia_icao
+		dataType: string
+		lineageTag: 7bfcef2c-fe08-4133-a8f4-c0532f0ed88a
+		summarizeBy: none
+		sourceColumn: cia_icao
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem_icao
+		dataType: string
+		lineageTag: 4477dc91-116b-442f-b1fe-ea3c4e9110c7
+		summarizeBy: none
+		sourceColumn: origem_icao
+
+		annotation SummarizationSetBy = Automatic
+
+	column destino_icao
+		dataType: string
+		lineageTag: a23c6736-66fa-40ef-8725-df2f8cc6ac36
+		summarizeBy: none
+		sourceColumn: destino_icao
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_voo
+		dataType: string
+		lineageTag: 3326e626-da2f-4495-9eca-7b7b7e4e98a9
+		summarizeBy: none
+		sourceColumn: numero_voo
+
+		annotation SummarizationSetBy = Automatic
+
+	column modelo_aeronave
+		dataType: string
+		lineageTag: 3e93002a-63f0-423f-a103-18be625d877e
+		summarizeBy: none
+		sourceColumn: modelo_aeronave
+
+		annotation SummarizationSetBy = Automatic
+
+	column assentos
+		dataType: int64
+		formatString: 0
+		lineageTag: 64513cd8-3e35-41dd-acd2-35fce3fdb431
+		summarizeBy: sum
+		sourceColumn: assentos
+
+		annotation SummarizationSetBy = Automatic
+
+	column partida_prevista
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3759dd1a-f050-4ece-9af5-247dc01e8a60
+		summarizeBy: none
+		sourceColumn: partida_prevista
+
+		annotation SummarizationSetBy = Automatic
+
+	column partida_real
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6abbb1f2-4d3c-4bee-8383-eff21f211227
+		summarizeBy: none
+		sourceColumn: partida_real
+
+		annotation SummarizationSetBy = Automatic
+
+	column chegada_prevista
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 64cf52b6-3c17-4913-81cb-da068beee41e
+		summarizeBy: none
+		sourceColumn: chegada_prevista
+
+		annotation SummarizationSetBy = Automatic
+
+	column chegada_real
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9fa9ec7a-9ccd-4308-9979-b9052326bc6f
+		summarizeBy: none
+		sourceColumn: chegada_real
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancelado
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c792cf16-ac8e-4ac6-a534-edf83505696c
+		summarizeBy: none
+		sourceColumn: cancelado
+
+		annotation SummarizationSetBy = Automatic
+
+	column atraso_partida_min
+		dataType: int64
+		formatString: 0
+		lineageTag: 6562ba55-8af9-424e-8694-25bce568a4d6
+		summarizeBy: sum
+		sourceColumn: atraso_partida_min
+
+		annotation SummarizationSetBy = Automatic
+
+	column atraso_chegada_min
+		dataType: int64
+		formatString: 0
+		lineageTag: 77b169a6-e6ef-4c5b-907c-b135b36b1a7f
+		summarizeBy: sum
+		sourceColumn: atraso_chegada_min
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hora Partida' = HOUR(fato_voo[partida_prevista])
+		formatString: 0
+		lineageTag: ae8f0006-ade6-431c-9e3c-0cb6d5547080
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fato_voo = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "aviacao"),
+				    public_fato_voo = Fonte{[Schema="public",Item="fato_voo"]}[Data]
+				in
+				    public_fato_voo
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,6 @@
+# Arquivos locais do Power BI (cache e configuracoes da maquina)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Versao antiga em .pbix (o projeto agora e o .pbip)
+*.pbix

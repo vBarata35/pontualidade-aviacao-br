@@ -1,0 +1,239 @@
+{
+  "name": "Tema Aviacao",
+  "dataColors": [
+    "#C04CFD",
+    "#3FA9F5",
+    "#7B6CF6",
+    "#F26CA7",
+    "#33D6C8",
+    "#FFB547",
+    "#8FA7D6",
+    "#5B7BD5"
+  ],
+  "foreground": "#FFFFFF",
+  "foregroundNeutralSecondary": "#C9D6F0",
+  "foregroundNeutralTertiary": "#7F95C2",
+  "background": "#1F3360",
+  "backgroundLight": "#28406E",
+  "backgroundNeutral": "#2E4470",
+  "tableAccent": "#C04CFD",
+  "good": "#33D6C8",
+  "bad": "#F26CA7",
+  "neutral": "#FFB547",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#FFFFFF"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#C9D6F0"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#FFFFFF"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#FFFFFF"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#1F3360"
+              }
+            },
+            "transparency": 100
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "fontSize": 14,
+            "bold": true
+          }
+        ],
+        "subTitle": [
+          {
+            "show": false
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#9FB3D9"
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": "#9FB3D9"
+              }
+            },
+            "showAxisTitle": false,
+            "gridlineShow": false
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#9FB3D9"
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": "#9FB3D9"
+              }
+            },
+            "showAxisTitle": false,
+            "gridlineColor": {
+              "solid": {
+                "color": "#34497A"
+              }
+            },
+            "gridlineStyle": "dotted"
+          }
+        ],
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "fontSize": 10
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#C9D6F0"
+              }
+            }
+          }
+        ],
+        "visualHeader": [
+          {
+            "background": {
+              "solid": {
+                "color": "#1F3360"
+              }
+            },
+            "foreground": {
+              "solid": {
+                "color": "#C9D6F0"
+              }
+            },
+            "border": {
+              "solid": {
+                "color": "#1F3360"
+              }
+            }
+          }
+        ],
+        "visualTooltip": [
+          {
+            "background": {
+              "solid": {
+                "color": "#14223F"
+              }
+            },
+            "titleFontColor": {
+              "solid": {
+                "color": "#C9D6F0"
+              }
+            },
+            "valueFontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#13213D"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0E1A30"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#1F3360"
+              }
+            }
+          }
+        ],
+        "header": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#9FB3D9"
+              }
+            },
+            "show": true
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "transparency": 100
+          }
+        ]
+      }
+    }
+  }
+}
